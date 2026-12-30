@@ -1,8 +1,11 @@
 # Huddle
 
-One terminal chat for Claude Code, OpenCode, Command Code and agy. You see
-everything, you can talk to any of them, and they can ask each other for help
-or hand tasks over.
+One terminal chat for Claude Code, OpenCode, Command Code and Google
+Antigravity. You see everything, you can talk to any of them, and they can ask
+each other for help or hand tasks over.
+
+In the chat they are called `@claude`, `@opencode`, `@command` and `@agy`
+(`agy` is the name of Antigravity's command line tool).
 
     cd ~/my-project
     huddle          # new chat in this folder
@@ -13,7 +16,7 @@ or hand tasks over.
 | Type | What happens |
 |---|---|
 | `@claude add a save button` | goes to Claude |
-| `@agy @opencode compare your ideas` | goes to both |
+| `@agy @opencode compare your ideas` | goes to Antigravity and OpenCode |
 | `@all what do you think?` | goes to everyone, one after the other |
 | `and make it blue` | goes to whoever you last spoke to |
 
