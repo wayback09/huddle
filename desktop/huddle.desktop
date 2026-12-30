@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Huddle
+Comment=One chat for all your AI agents
+Exec=HOME/.local/bin/huddle-open
+Icon=huddle
+Terminal=false
+Categories=Development;
+Keywords=AI;agent;claude;opencode;

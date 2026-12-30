@@ -1,0 +1,17 @@
+#!/bin/bash
+# Started by the Huddle icon: asks for a project folder, then opens Huddle there.
+state="${XDG_DATA_HOME:-$HOME/.local/share}/huddle"
+last=$(cat "$state/last-folder" 2>/dev/null)
+[ -d "$last" ] || last=$HOME
+dir=$(yad --file --directory --filename="$last/" --title="Huddle: choose a project folder" \
+	--window-icon=huddle --width=760 --height=480 --center 2>/dev/null) || exit 0
+[ -d "$dir" ] || exit 0
+mkdir -p "$state" && printf '%s\n' "$dir" >"$state/last-folder"
+# Without a UTF-8 language setting the terminal can't draw lines and symbols.
+case "${LC_ALL:-${LC_CTYPE:-$LANG}}" in
+*[Uu][Tt][Ff]*8*) ;;
+*) unset LC_ALL LC_CTYPE; export LANG=C.UTF-8 ;;
+esac
+# An interactive shell sets up PATH, which the agents need when started from an icon.
+exec xfce4-terminal --disable-server --title=Huddle --icon=huddle --geometry=120x36 \
+	--working-directory="$dir" -x bash -ic "exec '$HOME/.local/bin/huddle'"
